@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/cormorant-garamond";
+
+@theme {
+  --color-ivory: #f4f0e8;
+  --color-ink: #171717;
+  --color-silver: #a9adb2;
+  --color-stone: #d9d1c5;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond Variable", Georgia, serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center border border-ink bg-ink px-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-transparent hover:text-ink disabled:cursor-not-allowed disabled:opacity-40;
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1500px] px-5 md:px-10; }
+  .label { @apply text-[11px] font-semibold uppercase tracking-[0.22em]; }
+  .display { @apply font-serif font-light leading-[0.95] tracking-tight; }
+  .btn-line { @apply btn bg-transparent text-ink hover:bg-ink hover:text-ivory; }
+  .field { @apply min-h-11 w-full border border-silver bg-transparent px-3 py-2 text-sm focus:border-ink; }
+  .link { @apply underline decoration-silver underline-offset-4 hover:decoration-ink; }
+  .prose-box { @apply max-w-prose whitespace-pre-line leading-7; }
+}
+.page-in { animation: page-in .6s ease both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
